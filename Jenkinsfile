@@ -2,13 +2,19 @@ pipeline {
     agent { label 'k8 agent' }
 
     stages {
-        stage('Check Environment') {
+        stage('Check Docker') {
             steps {
-                sh 'whoami'
-                sh 'docker --version'
-                sh 'aws --version'
-                sh 'kubectl get nodes'
-                sh 'aws sts get-caller-identity'
+                sh 'docker ps'
+            }
+        }
+
+        stage('Check ECR') {
+            steps {
+                sh '''
+                aws ecr describe-repositories \
+                --repository-names test-repository \
+                --region eu-north-1
+                '''
             }
         }
     }
