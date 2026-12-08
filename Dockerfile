@@ -1,10 +1,10 @@
-FROM ubuntu:24.04
+FROM gcc:latest
 
 WORKDIR /app
 
-COPY c-server /app/c-server
+COPY server.c .
 
-RUN chmod +x /app/c-server
+RUN gcc server.c -o c-server
 
 EXPOSE 8080
 
